@@ -1,10 +1,10 @@
 <?php
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\NotesController;
+use App\Http\Controllers\NoteController;
 
-Route::get('/notes', [NotesController::class, 'index']);
-Route::post('/notes', [NotesController::class, 'store']);
-Route::put('/notes/{id}', [NotesController::class, 'update']);
-Route::delete('/notes/{id}', [NotesController::class, 'destroy']);
+Route::get('/note', [NoteController::class, 'index']);
+Route::post('/note', [NoteController::class, 'store']);
+Route::put('/note/{id}', [NoteController::class, 'update']);
+Route::delete('/note/{id}', [NoteController::class, 'destroy']);
 
 

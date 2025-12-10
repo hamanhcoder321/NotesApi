@@ -3,14 +3,14 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\Notes;
+use App\Models\Note;
 use App\Helpers\ApiResponse;
 
-class NotesController extends Controller
+class NoteController extends Controller
 {
    public function index()
     {
-        $notes = Notes::all();
+        $notes = Note::all();
         return ApiResponse::send(true, $notes, "Fetched successfully");
     }
 
@@ -21,7 +21,7 @@ class NotesController extends Controller
             'title'   => 'required'
         ]);
 
-        $note = Notes::create([
+        $note = Note::create([
             'title'   => $request->title,
             'content' => $request->content
         ]);
@@ -32,7 +32,7 @@ class NotesController extends Controller
     // PUT /api/notes/{id}
     public function update(Request $request, $id)
     {
-        $note = Notes::find($id);
+        $note = Note::find($id);
 
         if (!$note) {
             return ApiResponse::send(false, null, "Note not found");
@@ -49,7 +49,7 @@ class NotesController extends Controller
     // DELETE /api/notes/{id}
     public function destroy($id)
     {
-        $note = Notes::find($id);
+        $note = Note::find($id);
 
         if (!$note) {
             return ApiResponse::send(false, null, "Note not found");
